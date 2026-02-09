@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.aop.AopTestApplicationTests" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-02-08T09:01:08" hostname="DESKTOP-1FQK1UK" time="0.747">
+  <properties/>
+  <testcase name="testAllAdvices()" classname="com.example.aop.AopTestApplicationTests" time="0.73"/>
+  <testcase name="testAfterThrowing()" classname="com.example.aop.AopTestApplicationTests" time="0.006"/>
+  <testcase name="testBeforeAfterAndAfterReturning()" classname="com.example.aop.AopTestApplicationTests" time="0.003"/>
+  <testcase name="testAround()" classname="com.example.aop.AopTestApplicationTests" time="0.004"/>
+  <system-out><![CDATA[18:01:06.430 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.example.aop.AopTestApplicationTests]: AopTestApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+18:01:06.516 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.example.aop.AopApplication for test class com.example.aop.AopTestApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.5)
+
+2026-02-08T18:01:06.895+09:00  INFO 26356 --- [aop-test] [    Test worker] c.example.aop.AopTestApplicationTests    : Starting AopTestApplicationTests using Java 21.0.9 with PID 26356 (started by jihun in C:\Users\jihun\project\aop)
+2026-02-08T18:01:06.895+09:00 DEBUG 26356 --- [aop-test] [    Test worker] c.example.aop.AopTestApplicationTests    : Running with Spring Boot v3.2.5, Spring v6.1.6
+2026-02-08T18:01:06.896+09:00  INFO 26356 --- [aop-test] [    Test worker] c.example.aop.AopTestApplicationTests    : No active profile set, falling back to 1 default profile: "default"
+2026-02-08T18:01:08.323+09:00  INFO 26356 --- [aop-test] [    Test worker] c.example.aop.AopTestApplicationTests    : Started AopTestApplicationTests in 1.648 seconds (process running for 2.622)
+
+=== 모든 Advice 통합 테스트 ===
+========================================
+[@Before] 메서드 실행 전
+메서드: createUser
+클래스: UserService
+파라미터: [김철수, kim@example.com]
+========================================
+UserService.createUser 실행: 김철수, kim@example.com
+========================================
+[@AfterReturning] 메서드 정상 반환 후
+메서드: createUser
+반환값: User{id=1, name='김철수', email='kim@example.com'}
+========================================
+========================================
+[@After] 메서드 실행 후 (항상 실행)
+메서드: createUser
+========================================
+
+=== @AfterThrowing 테스트 ===
+========================================
+[@Before] 메서드 실행 전
+메서드: deleteUser
+클래스: UserService
+파라미터: [-1]
+========================================
+UserService.deleteUser 실행: -1
+========================================
+[@AfterThrowing] 예외 발생 후
+메서드: deleteUser
+예외 타입: IllegalArgumentException
+예외 메시지: 유효하지 않은 ID입니다: -1
+========================================
+========================================
+[@After] 메서드 실행 후 (항상 실행)
+메서드: deleteUser
+========================================
+
+=== @Before, @After, @AfterReturning 테스트 ===
+========================================
+[@Before] 메서드 실행 전
+메서드: getUserById
+클래스: UserService
+파라미터: [1]
+========================================
+UserService.getUserById 실행: 1
+========================================
+[@AfterReturning] 메서드 정상 반환 후
+메서드: getUserById
+반환값: User{id=1, name='홍길동', email='hong@example.com'}
+========================================
+========================================
+[@After] 메서드 실행 후 (항상 실행)
+메서드: getUserById
+========================================
+
+=== @Around 테스트 ===
+========================================
+[@Around] 메서드 실행 전
+메서드: processData
+파라미터: [테스트 데이터]
+========================================
+[@Before] 메서드 실행 전
+메서드: processData
+클래스: UserService
+파라미터: [테스트 데이터]
+========================================
+UserService.processData 실행: 테스트 데이터
+========================================
+[@AfterReturning] 메서드 정상 반환 후
+메서드: processData
+반환값: 처리된 데이터: 테스트 데이터
+========================================
+========================================
+[@After] 메서드 실행 후 (항상 실행)
+메서드: processData
+========================================
+[@Around] 메서드 실행 후
+실행 시간: 0ms
+반환값: 처리된 데이터: 테스트 데이터
+========================================
+]]></system-out>
+  <system-err><![CDATA[WARNING: A Java agent has been loaded dynamically (C:\Users\jihun\.gradle\caches\modules-2\files-2.1\net.bytebuddy\byte-buddy-agent\1.14.13\979ce25f7d3096a2e82214ba7dc972a05ce7a171\byte-buddy-agent-1.14.13.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+</testsuite>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta http-equiv="x-ua-compatible" content="IE=edge"/>
+<title>Test results - AopTestApplicationTests</title>
+<link href="../css/base-style.css" rel="stylesheet" type="text/css"/>
+<link href="../css/style.css" rel="stylesheet" type="text/css"/>
+<script src="../js/report.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="content">
+<h1>AopTestApplicationTests</h1>
+<div class="breadcrumbs">
+<a href="../index.html">all</a> &gt; 
+<a href="../packages/com.example.aop.html">com.example.aop</a> &gt; AopTestApplicationTests</div>
+<div id="summary">
+<table>
+<tr>
+<td>
+<div class="summaryGroup">
+<table>
+<tr>
+<td>
+<div class="infoBox" id="tests">
+<div class="counter">4</div>
+<p>tests</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="failures">
+<div class="counter">0</div>
+<p>failures</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="ignored">
+<div class="counter">0</div>
+<p>ignored</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="duration">
+<div class="counter">0.743s</div>
+<p>duration</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</td>
+<td>
+<div class="infoBox success" id="successRate">
+<div class="percent">100%</div>
+<p>successful</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div id="tabs">
+<ul class="tabLinks">
+<li>
+<a href="#tab0">Tests</a>
+</li>
+<li>
+<a href="#tab1">Standard output</a>
+</li>
+<li>
+<a href="#tab2">Standard error</a>
+</li>
+</ul>
+<div id="tab0" class="tab">
+<h2>Tests</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Duration</th>
+<th>Result</th>
+</tr>
+</thead>
+<tr>
+<td class="success">testAfterThrowing()</td>
+<td class="success">0.006s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">testAllAdvices()</td>
+<td class="success">0.730s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">testAround()</td>
+<td class="success">0.004s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">testBeforeAfterAndAfterReturning()</td>
+<td class="success">0.003s</td>
+<td class="success">passed</td>
+</tr>
+</table>
+</div>
+<div id="tab1" class="tab">
+<h2>Standard output</h2>
+<span class="code">
+<pre>18:01:06.430 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.example.aop.AopTestApplicationTests]: AopTestApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+18:01:06.516 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.example.aop.AopApplication for test class com.example.aop.AopTestApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.5)
+
+2026-02-08T18:01:06.895+09:00  INFO 26356 --- [aop-test] [    Test worker] c.example.aop.AopTestApplicationTests    : Starting AopTestApplicationTests using Java 21.0.9 with PID 26356 (started by jihun in C:\Users\jihun\project\aop)
+2026-02-08T18:01:06.895+09:00 DEBUG 26356 --- [aop-test] [    Test worker] c.example.aop.AopTestApplicationTests    : Running with Spring Boot v3.2.5, Spring v6.1.6
+2026-02-08T18:01:06.896+09:00  INFO 26356 --- [aop-test] [    Test worker] c.example.aop.AopTestApplicationTests    : No active profile set, falling back to 1 default profile: &quot;default&quot;
+2026-02-08T18:01:08.323+09:00  INFO 26356 --- [aop-test] [    Test worker] c.example.aop.AopTestApplicationTests    : Started AopTestApplicationTests in 1.648 seconds (process running for 2.622)
+
+=== 모든 Advice 통합 테스트 ===
+========================================
+[@Before] 메서드 실행 전
+메서드: createUser
+클래스: UserService
+파라미터: [김철수, kim@example.com]
+========================================
+UserService.createUser 실행: 김철수, kim@example.com
+========================================
+[@AfterReturning] 메서드 정상 반환 후
+메서드: createUser
+반환값: User{id=1, name='김철수', email='kim@example.com'}
+========================================
+========================================
+[@After] 메서드 실행 후 (항상 실행)
+메서드: createUser
+========================================
+
+=== @AfterThrowing 테스트 ===
+========================================
+[@Before] 메서드 실행 전
+메서드: deleteUser
+클래스: UserService
+파라미터: [-1]
+========================================
+UserService.deleteUser 실행: -1
+========================================
+[@AfterThrowing] 예외 발생 후
+메서드: deleteUser
+예외 타입: IllegalArgumentException
+예외 메시지: 유효하지 않은 ID입니다: -1
+========================================
+========================================
+[@After] 메서드 실행 후 (항상 실행)
+메서드: deleteUser
+========================================
+
+=== @Before, @After, @AfterReturning 테스트 ===
+========================================
+[@Before] 메서드 실행 전
+메서드: getUserById
+클래스: UserService
+파라미터: [1]
+========================================
+UserService.getUserById 실행: 1
+========================================
+[@AfterReturning] 메서드 정상 반환 후
+메서드: getUserById
+반환값: User{id=1, name='홍길동', email='hong@example.com'}
+========================================
+========================================
+[@After] 메서드 실행 후 (항상 실행)
+메서드: getUserById
+========================================
+
+=== @Around 테스트 ===
+========================================
+[@Around] 메서드 실행 전
+메서드: processData
+파라미터: [테스트 데이터]
+========================================
+[@Before] 메서드 실행 전
+메서드: processData
+클래스: UserService
+파라미터: [테스트 데이터]
+========================================
+UserService.processData 실행: 테스트 데이터
+========================================
+[@AfterReturning] 메서드 정상 반환 후
+메서드: processData
+반환값: 처리된 데이터: 테스트 데이터
+========================================
+========================================
+[@After] 메서드 실행 후 (항상 실행)
+메서드: processData
+========================================
+[@Around] 메서드 실행 후
+실행 시간: 0ms
+반환값: 처리된 데이터: 테스트 데이터
+========================================
+</pre>
+</span>
+</div>
+<div id="tab2" class="tab">
+<h2>Standard error</h2>
+<span class="code">
+<pre>WARNING: A Java agent has been loaded dynamically (C:\Users\jihun\.gradle\caches\modules-2\files-2.1\net.bytebuddy\byte-buddy-agent\1.14.13\979ce25f7d3096a2e82214ba7dc972a05ce7a171\byte-buddy-agent-1.14.13.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+</pre>
+</span>
+</div>
+</div>
+<div id="footer">
+<p>
+<div>
+<label class="hidden" id="label-for-line-wrapping-toggle" for="line-wrapping-toggle">Wrap lines
+<input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
+</label>
+</div>Generated by 
+<a href="http://www.gradle.org">Gradle 8.5</a> at 2026. 2. 8. 오후 6:01:09</p>
+</div>
+</div>
+</body>
+</html>
